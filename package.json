@@ -1,0 +1,17 @@
+{
+  "name": "uber-clone",
+  "version": "1.0.0",
+  "description": "Complete Uber-like ride booking platform",
+  "workspaces": [
+    "client",
+    "driver-app",
+    "server",
+    "admin"
+  ],
+  "scripts": {
+    "test": "echo \"Tests run from root\""
+  },
+  "keywords": ["uber", "ride", "booking", "react", "node", "mongodb"],
+  "author": "Senior Software Architect",
+  "license": "MIT"
+}

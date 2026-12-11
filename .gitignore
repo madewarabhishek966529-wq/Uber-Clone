@@ -1,0 +1,81 @@
+# Dependencies
+node_modules/
+/client/node_modules
+/driver-app/node_modules
+/server/node_modules
+/admin/node_modules
+
+# Environment variables
+.env
+/.env.local
+/.env.development
+/.env.production
+
+# Build artifacts
+/client/dist
+/client/build
+/admin/dist
+/admin/build
+
+# OS generated files
+.DS_Store
+.LockFile
+
+# MongoDB data
+/mongodata
+
+# Logs
+*.log
+
+# Runtime temp files
+/tmp/
+
+# Server specific
+/server/.env
+
+# Admin specific
+/admin/.env
+
+# Driver app specific
+/driver-app/.env
+
+# Client specific
+/client/.env
+
+# Cloudinary
+/.cloudinary
+
+# Vite
+/client/.vite
+
+# Expo
+/driver-app/.expo
+
+# TypeScript
+*.ts
+*.tsbuildinfo
+
+# ES Build
+/.esbuild
+
+# Production builds
+/dist
+/.next
+
+# Coverage
+/coverage
+
+# Test results
+/.vitest
+
+# Rabbit Hole
+/.vercel
+
+# Git
+/.git/
+
+# Swagger
+/swagger.json
+
+# API docs
+/api-docs/**
