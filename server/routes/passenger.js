@@ -3,7 +3,7 @@ const router = express.Router();
 const { passengerProfileUpdateValidator } = require('../validators/userValidator');
 const User = require('../models/User');
 const Ride = require('../models/Ride');
-const auth = require('../middleware/auth');
+const auth = require('../middleware/auth').protect;
 
 // @route   GET /api/passengers/profile
 // @desc    Get passenger profile

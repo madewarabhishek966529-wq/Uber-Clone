@@ -1,3 +1,17 @@
+const express = require('express');
+const router = express.Router();
+const { body, param, validationResult } = require('express-validator');
+const Ride = require('../models/Ride');
+const FareConfiguration = require('../models/FareConfiguration');
+const auth = require('../middleware/auth').protect;
+const User = require('../models/User');
+const validate = (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({ success: false, errors: errors.array() });
+  }
+  next();
+};
 /**
  * @route   PUT /api/rides/:id/start
  * @desc    Start the trip
@@ -218,8 +232,30 @@ router.post('/book', auth, async (req, res) => {
       destinationLocation: {
         type: 'Point',
         coordinates: [req.body.destinationLongitude, req.body.destinationLatitude],
+/**
+ * @desc    Export router
+ * @access  Private
+ */
+module.exports = router;
+
+/**
+ * @desc    Generate OTP for ride verification
+ * @access  Private
+ */
+function generateOTP() {
+  return Math.floor(100000 + Math.random() * 900000).toString();
+}
       },
       status: 'searching',
+module.exports = router;
+
+/**
+ * @desc    Generate OTP for ride verification
+ * @access  Private
+ */
+function generateOTP() {
+  return Math.floor(100000 + Math.random() * 900000).toString();
+}
     });
 
     res.status(201).json({

@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const Ride = require('../models/Ride');
 const Driver = require('../models/Driver');
-const auth = require('../middleware/auth');
+const auth = require('../middleware/auth').protect;
 
 // @route   GET /api/drivers/profile
 // @desc    Get driver profile
