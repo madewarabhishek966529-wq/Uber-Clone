@@ -22,7 +22,7 @@ const userSchema = new mongoose.Schema(
       required: [true, 'Phone number is required'],
       unique: true,
       trim: true,
-      match: [/^\+?[6-9]\d{9,14}$/, 'Please fill a valid Indian phone number'],
+      match: [/^[6-9]\d{9}$/, 'Please fill a valid 10-digit Indian phone number'],
     },
     password: {
       type: String,

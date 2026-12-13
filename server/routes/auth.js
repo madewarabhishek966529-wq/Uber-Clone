@@ -4,6 +4,7 @@ const { registerValidator, loginValidator } = require('../validators/userValidat
 const User = require('../models/User');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const { protect } = require('../middleware/auth');
 
 // @route   POST /api/auth/register
 // @desc    Register a new user
@@ -111,7 +112,7 @@ router.post('/login', loginValidator, async (req, res) => {
 // @route   GET /api/auth/me
 // @desc    Get current user profile
 // @access  Private
-router.get('/me', async (req, res) => {
+router.get('/me', protect, async (req, res) => {
   try {
     // This will be used with auth middleware
     // The token should be passed in headers

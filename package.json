@@ -9,7 +9,9 @@
     "admin"
   ],
   "scripts": {
-    "test": "echo \"Tests run from root\""
+    "test": "echo \"Tests run from root\"",
+    "dev:server": "npm run start --workspace=server",
+    "dev:client": "npm run dev --workspace=client"
   },
   "keywords": [
     "uber",

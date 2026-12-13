@@ -38,10 +38,10 @@ router.put(
   auth,
   async (req, res) => {
     try {
-      const { phone } = req.body;
+      const { phone, name } = req.body;
       const updatedUser = await User.findByIdAndUpdate(
         req.user.id,
-        { phone },
+        { ...(phone && { phone }), ...(name && { name }) },
         { new: true, runValidators: true }
       ).select('-password');
 
